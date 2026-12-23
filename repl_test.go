@@ -47,7 +47,23 @@ func TestCleanINput(t *testing.T) {
 			t.Errorf("the field count of '%d' does not match desired count of '%d'",lenActual, lenDesired)
 			continue
 		}
-		
+
+		for i := range actual {
+			// yes i could use _ to replace word, but its less explicit for me
+			word := actual[i]
+			expectedWord := c.expected[i]
+
+
+			if word != expectedWord {
+
+				t.Errorf("Seems we tripped up on a word! Word: %v Expected: %v", word, expectedWord)
+				continue
+
+			}
+
+
+
+		}
 
 	}
 
