@@ -1,23 +1,17 @@
 package main
 
-
 import (
-
 	"strings"
-
 )
 
 
+
 func cleanInput(text string) []string {
-	//split usr input to slice based on whitespace
-	// and lowercase input and trim leading/trailing whitespace
-
-
-	var thang []string
-
+	var cleaned []string
+	// lowecase it all
 	text = strings.ToLower(text)
-	thang = strings.Fields(text)
-
-	return thang
-
+	// splt string based on one or more whitespaces
+	cleaned = strings.Fields(text)
+	// how to cope with empty items gened by this?
+	return cleaned
 }
