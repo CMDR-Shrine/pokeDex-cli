@@ -17,7 +17,7 @@ func startRepl() {
 		scanner.Scan()
 		input := scanner.Text()
 		cleanedInput := cleanInput(input)
-		fmt.Printf("your first word was %v\n", cleanedInput[0])
+		fmt.Printf("Your command was: %v\n", cleanedInput[0])
 
 	}
 
