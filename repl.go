@@ -4,11 +4,34 @@ import (
 	"strings"
 	"bufio"
 	"fmt"
-	"os"
-)
+	"os")
 
 
 func startRepl() {
+
+	type cliCommand struct {
+		name string
+		description string
+		callback func() error
+	}
+
+	// supported cmds
+	cmdRegistry := map[string]cliCommand {
+		"exit": {
+			name: "exit",
+			description: "Exit the Pokedex",
+			callback: commandExit,
+
+		},
+		"help": {
+			name: "help",
+			description: "Get asistance on how the cli works",
+			callback: commandHelp,
+		},
+
+
+	}
+
 
 	scanner := bufio.NewScanner(os.Stdin)
 
@@ -17,7 +40,26 @@ func startRepl() {
 		scanner.Scan()
 		input := scanner.Text()
 		cleanedInput := cleanInput(input)
-		fmt.Printf("Your command was: %v\n", cleanedInput[0])
+
+
+		
+		name := cleanedInput[0]
+
+		command, ok := cmdRegistry[name]
+
+		if !ok {
+			fmt.Printf("Unknown command")
+			continue
+
+		}
+		err := command.callback()
+
+		if err != nil {
+			fmt.Printf("uh oh command callback returned with error %v/n", err)
+			continue
+
+		}
+
 
 	}
 
