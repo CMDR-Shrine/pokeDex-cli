@@ -6,14 +6,18 @@ import (
 	"fmt"
 	"os")
 
-
-func startRepl() {
-
-	type cliCommand struct {
+type cliCommand struct {
 		name string
 		description string
-		callback func() error
+		callback func(*config) error
 	}
+
+type config struct {
+	commands map[string]cliCommand
+
+}
+
+func startRepl(*config) {
 
 	// supported cmds
 	cmdRegistry := map[string]cliCommand {
