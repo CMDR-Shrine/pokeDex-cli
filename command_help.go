@@ -7,7 +7,7 @@ import (
 
 
 
-func commandHelp() error {
+func commandHelp(*config) error {
 	fmt.Println(`Welcome to the Pokedex!
 Usage:
 help: Displays a help message

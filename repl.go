@@ -14,27 +14,25 @@ type cliCommand struct {
 
 type config struct {
 	commands map[string]cliCommand
-
 }
 
-func startRepl(*config) {
 
-	// supported cmds
-	cmdRegistry := map[string]cliCommand {
-		"exit": {
-			name: "exit",
-			description: "Exit the Pokedex",
-			callback: commandExit,
-
-		},
+func getCommands() map[string]cliCommand {
+	return map[string]cliCommand{
 		"help": {
-			name: "help",
-			description: "Get asistance on how the cli works",
-			callback: commandHelp,
+			name:        "help",
+			description: "Displays a help message",
+			callback:    commandHelp,
 		},
-
-
+		"exit": {
+			name:        "exit",
+			description: "Exit the Pokedex",
+			callback:    commandExit,
+		},
 	}
+}
+
+func startRepl(cfg *config) {
 
 
 	scanner := bufio.NewScanner(os.Stdin)
@@ -43,23 +41,28 @@ func startRepl(*config) {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
 		input := scanner.Text()
+		if len(input) == 0 {
+			continue
+		}
+
+
 		cleanedInput := cleanInput(input)
 
 
 		
 		name := cleanedInput[0]
 
-		command, ok := cmdRegistry[name]
+		command, ok := cfg.commands[name]
 
 		if !ok {
 			fmt.Printf("Unknown command")
 			continue
 
 		}
-		err := command.callback()
+		err := command.callback(cfg)
 
 		if err != nil {
-			fmt.Printf("uh oh command callback returned with error %v/n", err)
+			fmt.Printf("uh oh command callback returned with error %v\n", err)
 			continue
 
 		}
