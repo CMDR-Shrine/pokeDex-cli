@@ -6,13 +6,17 @@ import (
 )
 
 
+func commandHelp(cfg *config) error {
+	fmt.Println("Welcome to the Pokedex")
+	fmt.Println("Usage")
 
-func commandHelp(*config) error {
-	fmt.Println(`Welcome to the Pokedex!
-Usage:
-help: Displays a help message
-exit: Exit the Pokedex`)
+	cmds := getCommands() 
+//	cmds := cfg.commands
+	for _, message := range(cmds) {
+		fmt.Printf("%v: %v\n", message.name, message.description)
 
+
+	}
 	return nil
 
 }
